@@ -104,12 +104,11 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
   return (
     <div className="w-full max-w-md mx-auto" style={{ perspective: '1000px' }}>
       <div
-        className={cn('relative w-full h-[450px] transition-transform duration-700', isFlipped ? '[transform:rotateY(180deg)]' : '')}
-        style={{ transformStyle: 'preserve-3d' }}
+        className={cn('relative w-full h-[450px] transition-transform duration-700 [transform-style:preserve-3d]', isFlipped ? '[transform:rotateY(180deg)]' : '')}
         onClick={handleFlip}
       >
         {/* Card Front */}
-        <div className="absolute w-full h-full backface-hidden cursor-pointer">
+        <div className="absolute w-full h-full [backface-visibility:hidden] cursor-pointer">
           <Card className={cn("w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/80 to-accent/80", cardColor)}>
             <CardContent className="flex flex-col items-center justify-center p-6 text-center text-primary-foreground">
                 <Heart className="w-24 h-24 mb-4 animate-pulse" />
@@ -120,7 +119,7 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
         </div>
 
         {/* Card Back */}
-        <div className="absolute w-full h-full backface-hidden [transform:rotateY(180deg)]">
+        <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)]">
           <Card className={cn("w-full h-full flex flex-col", cardColor)}>
             <CardContent className="flex flex-col items-center justify-between p-6 flex-grow">
               <div className="w-full text-center">
