@@ -13,18 +13,20 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Logo } from '@/components/logo';
 import { TruthOrDareCard } from '@/components/truth-or-dare-card';
 
-type AgeCategory = 'Kids' | 'Teens' | 'Adults';
+type AgeCategory = 'Couple' | 'Simple' | 'Chaud' | 'Extreme' | 'Adult (+18)';
 type GameState = 'setup' | 'loading' | 'playing';
 type Language = 'fr' | 'en';
 
 const translations = {
     fr: {
         configureGame: "Configurez votre partie",
-        chooseAge: "Choisissez une catégorie d'âge pour commencer.",
-        ageCategory: "Catégorie d'âge",
-        kids: "Enfants",
-        teens: "Ados",
-        adults: "Adultes",
+        chooseAge: "Choisissez une catégorie pour commencer.",
+        ageCategory: "Catégorie",
+        couple: "Couple",
+        simple: "Simple",
+        chaud: "Chaud",
+        extreme: "Extrême",
+        adult: "Adulte (+18)",
         truth: "Vérité",
         dare: "Action",
         generating: "On cherche une bonne question...",
@@ -48,11 +50,13 @@ const translations = {
     },
     en: {
         configureGame: "Set up your game",
-        chooseAge: "Choose an age category to start.",
-        ageCategory: "Age Category",
-        kids: "Kids",
-        teens: "Teens",
-        adults: "Adults",
+        chooseAge: "Choose a category to start.",
+        ageCategory: "Category",
+        couple: "Couple",
+        simple: "Simple",
+        chaud: "Hot",
+        extreme: "Extreme",
+        adult: "Adult (18+)",
         truth: "Truth",
         dare: "Dare",
         generating: "Thinking of a good one...",
@@ -76,8 +80,10 @@ const translations = {
     }
 }
 
+const ageCategories: AgeCategory[] = ['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)'];
+
 export default function Home() {
-  const [ageCategory, setAgeCategory] = useState<AgeCategory>('Teens');
+  const [ageCategory, setAgeCategory] = useState<AgeCategory>('Simple');
   const [gameState, setGameState] = useState<GameState>('setup');
   const [generated, setGenerated] = useState<GenerateTruthOrDareOutput & { type: 'Truth' | 'Dare' } | null>(null);
   const [language, setLanguage] = useState<Language>('fr');
@@ -105,6 +111,16 @@ export default function Home() {
   const startNewGame = () => {
     setGenerated(null);
     setGameState('setup');
+  }
+
+  const getCategoryTranslation = (category: AgeCategory) => {
+      switch (category) {
+          case 'Couple': return t.couple;
+          case 'Simple': return t.simple;
+          case 'Chaud': return t.chaud;
+          case 'Extreme': return t.extreme;
+          case 'Adult (+18)': return t.adult;
+      }
   }
 
   const renderContent = () => {
@@ -140,16 +156,16 @@ export default function Home() {
                         <RadioGroup
                             value={ageCategory}
                             onValueChange={(value: AgeCategory) => setAgeCategory(value)}
-                            className="grid grid-cols-3 gap-4"
+                            className="grid grid-cols-2 lg:grid-cols-3 gap-2"
                         >
-                            {(['Kids', 'Teens', 'Adults'] as const).map((value) => {
-                                const cat = (value === 'Kids' ? t.kids : value === 'Teens' ? t.teens : t.adults);
+                            {ageCategories.map((value) => {
+                                const cat = getCategoryTranslation(value);
                                 return (
                                     <div key={value}>
                                         <RadioGroupItem value={value} id={value} className="sr-only" />
                                         <Label
                                             htmlFor={value}
-                                            className="flex h-16 items-center justify-center rounded-md border-2 border-muted bg-popover p-4 text-base font-semibold hover:bg-accent/10 cursor-pointer [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:text-primary"
+                                            className="flex h-12 items-center justify-center rounded-md border-2 border-muted bg-popover p-2 text-sm font-semibold hover:bg-accent/10 cursor-pointer [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:text-primary text-center"
                                         >
                                             {cat}
                                         </Label>
@@ -223,7 +239,7 @@ export default function Home() {
           </DialogContent>
         </Dialog>
       </header>
-      <main className="w-full flex-grow flex items-center justify-center">
+      <main className="w-full flex-grow flex items-center justify-center px-2">
         {renderContent()}
       </main>
       <footer className="text-center py-4 text-muted-foreground text-sm">

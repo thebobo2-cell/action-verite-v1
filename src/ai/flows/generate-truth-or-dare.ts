@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const GenerateTruthOrDareInputSchema = z.object({
   ageCategory: z
-    .enum(['Kids', 'Teens', 'Adults'])
+    .enum(['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)'])
     .describe('The age category to generate the truth or dare question for.'),
   type: z.enum(['Truth', 'Dare']).describe('The type of question to generate.'),
   language: z.enum(['fr', 'en']).describe('The language for the generated question.'),
@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
   name: 'generateTruthOrDarePrompt',
   input: {schema: GenerateTruthOrDareInputSchema},
   output: {schema: GenerateTruthOrDareOutputSchema},
-  prompt: `You are a truth and dare question generator. Generate a {{type}} question for {{ageCategory}} in {{language}}.`,
+  prompt: `You are a truth and dare question generator. Generate a {{type}} question for the category '{{ageCategory}}' in {{language}}.`,
 });
 
 const generateTruthOrDareFlow = ai.defineFlow(
