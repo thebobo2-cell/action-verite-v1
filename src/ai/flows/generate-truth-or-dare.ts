@@ -29,11 +29,18 @@ export async function generateTruthOrDare(input: GenerateTruthOrDareInput): Prom
   return generateTruthOrDareFlow(input);
 }
 
-const prompt = ai.definePrompt({
+const standardPrompt = ai.definePrompt({
   name: 'generateTruthOrDarePrompt',
   input: {schema: GenerateTruthOrDareInputSchema},
   output: {schema: GenerateTruthOrDareOutputSchema},
   prompt: `You are a truth and dare question generator. Generate a {{type}} question for the category '{{ageCategory}}' in {{language}}.`,
+});
+
+const adultPrompt = ai.definePrompt({
+    name: 'generateAdultTruthOrDarePrompt',
+    input: {schema: GenerateTruthOrDareInputSchema},
+    output: {schema: GenerateTruthOrDareOutputSchema},
+    prompt: `You are an expert truth and dare question generator for adults. Generate a daring, sexy, and erotic {{type}} question for the '{{ageCategory}}' category in {{language}}. The questions should be spicy, risqué, and push boundaries, suitable for adults seeking an erotic and intimate experience.`,
 });
 
 const generateTruthOrDareFlow = ai.defineFlow(
@@ -43,7 +50,11 @@ const generateTruthOrDareFlow = ai.defineFlow(
     outputSchema: GenerateTruthOrDareOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    let promptToUse = standardPrompt;
+    if (input.ageCategory === 'Adult (+18)') {
+        promptToUse = adultPrompt;
+    }
+    const {output} = await promptToUse(input);
     return output!;
   }
 );
