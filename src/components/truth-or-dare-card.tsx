@@ -88,7 +88,8 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
     }
   };
 
-  const handleCopy = () => {
+  const handleCopy = (e: React.MouseEvent) => {
+    e.stopPropagation();
     navigator.clipboard.writeText(question);
     setIsCopied(true);
     toast({
@@ -138,11 +139,11 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
                   {isCopied ? <Check className="text-green-500" /> : <Copy />}
                   <span className="sr-only">{t.copy}</span>
                 </Button>
-                <Button variant="outline" size="icon" onClick={handleShare}>
+                <Button variant="outline" size="icon" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
                     <Share2 />
                     <span className="sr-only">{t.share}</span>
                 </Button>
-                <Button onClick={onNewGame} className="flex-grow font-bold">{t.newGame}</Button>
+                <Button onClick={(e) => { e.stopPropagation(); onNewGame(); }} className="flex-grow font-bold">{t.newGame}</Button>
               </div>
             </CardContent>
           </Card>
