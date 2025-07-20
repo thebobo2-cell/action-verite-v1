@@ -8,16 +8,53 @@ import { Share2, Copy, Check, Heart } from 'lucide-react';
 import { useToast } from "@/hooks/use-toast";
 import { Timer } from '@/components/timer';
 
+const translations = {
+    fr: {
+        truth: "Vérité",
+        dare: "Action",
+        newGame: "Nouveau jeu",
+        copy: "Copier",
+        share: "Partager",
+        revealTruth: "Une Vérité...",
+        revealDare: "Une Action...",
+        touchToReveal: "Touchez pour révéler",
+        copied: "Copié !",
+        questionCopied: "La question a été copiée dans le presse-papiers.",
+        linkCopied: "Le lien du jeu a été copié dans le presse-papiers.",
+        oops: "Oups!",
+        shareFailed: "Le partage a échoué. Veuillez réessayer.",
+    },
+    en: {
+        truth: "Truth",
+        dare: "Dare",
+        newGame: "New Game",
+        copy: "Copy",
+        share: "Share",
+        revealTruth: "A Truth...",
+        revealDare: "A Dare...",
+        touchToReveal: "Tap to reveal",
+        copied: "Copied!",
+        questionCopied: "The question has been copied to your clipboard.",
+        linkCopied: "The game link has been copied to your clipboard.",
+        oops: "Oops!",
+        shareFailed: "Sharing failed. Please try again.",
+    }
+}
+
+
 interface TruthOrDareCardProps {
   type: 'Truth' | 'Dare';
   question: string;
   onNewGame: () => void;
+  lang: 'fr' | 'en';
 }
 
-export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardProps) {
+export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDareCardProps) {
   const { toast } = useToast();
   const [isFlipped, setIsFlipped] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+
+  const t = translations[lang];
 
   const handleFlip = () => {
     if (!isFlipped) {
@@ -37,15 +74,15 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
       } else {
         await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
         toast({
-            title: "Copié !",
-            description: "Le lien du jeu a été copié dans le presse-papiers.",
+            title: t.copied,
+            description: t.linkCopied,
         });
       }
     } catch (err) {
       console.error("Error sharing:", err);
       toast({
-        title: "Oups!",
-        description: "Le partage a échoué. Veuillez réessayer.",
+        title: t.oops,
+        description: t.shareFailed,
         variant: "destructive",
       });
     }
@@ -55,8 +92,8 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
     navigator.clipboard.writeText(question);
     setIsCopied(true);
     toast({
-        title: "Copié !",
-        description: "La question a été copiée dans le presse-papiers.",
+        title: t.copied,
+        description: t.questionCopied,
     });
     setTimeout(() => setIsCopied(false), 2000);
   }
@@ -75,8 +112,8 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
           <Card className={cn("w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/80 to-accent/80", cardColor)}>
             <CardContent className="flex flex-col items-center justify-center p-6 text-center text-primary-foreground">
                 <Heart className="w-24 h-24 mb-4 animate-pulse" />
-                <h2 className="text-2xl font-bold font-headline">Touchez pour révéler</h2>
-                <p className="mt-2 text-lg">{type === 'Truth' ? 'Une Vérité...' : 'Une Action...'}</p>
+                <h2 className="text-2xl font-bold font-headline">{t.touchToReveal}</h2>
+                <p className="mt-2 text-lg">{type === 'Truth' ? t.revealTruth : t.revealDare}</p>
             </CardContent>
           </Card>
         </div>
@@ -86,7 +123,7 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
           <Card className={cn("w-full h-full flex flex-col", cardColor)}>
             <CardContent className="flex flex-col items-center justify-between p-6 flex-grow">
               <div className="w-full text-center">
-                <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? 'Vérité' : 'Action'}</h2>
+                <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? t.truth : t.dare}</h2>
                 <div className="min-h-[100px] flex items-center justify-center">
                   <p className="text-2xl font-medium">
                     {question}
@@ -94,18 +131,18 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
                 </div>
               </div>
 
-              {type === 'Dare' && <Timer />}
+              {type === 'Dare' && <Timer lang={lang} />}
 
               <div className="w-full flex justify-center items-center gap-2 mt-auto pt-4">
                 <Button variant="outline" size="icon" onClick={handleCopy}>
                   {isCopied ? <Check className="text-green-500" /> : <Copy />}
-                  <span className="sr-only">Copier</span>
+                  <span className="sr-only">{t.copy}</span>
                 </Button>
                 <Button variant="outline" size="icon" onClick={handleShare}>
                     <Share2 />
-                    <span className="sr-only">Partager</span>
+                    <span className="sr-only">{t.share}</span>
                 </Button>
-                <Button onClick={onNewGame} className="flex-grow font-bold">Nouveau jeu</Button>
+                <Button onClick={onNewGame} className="flex-grow font-bold">{t.newGame}</Button>
               </div>
             </CardContent>
           </Card>

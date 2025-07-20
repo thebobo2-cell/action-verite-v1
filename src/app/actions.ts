@@ -6,6 +6,7 @@ import { z } from 'zod';
 const actionInputSchema = z.object({
   ageCategory: z.enum(['Kids', 'Teens', 'Adults']),
   type: z.enum(['Truth', 'Dare']),
+  language: z.enum(['fr', 'en']),
 });
 
 export async function getTruthOrDare(input: GenerateTruthOrDareInput) {
@@ -20,6 +21,13 @@ export async function getTruthOrDare(input: GenerateTruthOrDareInput) {
   } catch (error) {
     console.error('Error generating truth or dare:', error);
     // Return a fallback question in case of AI error
+    if (parsedInput.data.language === 'en') {
+        return {
+            question: parsedInput.data.type === 'Truth'
+              ? 'What is your biggest secret?'
+              : 'Do 10 push-ups.',
+          };
+    }
     return {
       question: parsedInput.data.type === 'Truth'
         ? 'Quel est ton plus grand secret ?'

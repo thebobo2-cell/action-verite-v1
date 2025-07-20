@@ -16,6 +16,7 @@ const GenerateTruthOrDareInputSchema = z.object({
     .enum(['Kids', 'Teens', 'Adults'])
     .describe('The age category to generate the truth or dare question for.'),
   type: z.enum(['Truth', 'Dare']).describe('The type of question to generate.'),
+  language: z.enum(['fr', 'en']).describe('The language for the generated question.'),
 });
 export type GenerateTruthOrDareInput = z.infer<typeof GenerateTruthOrDareInputSchema>;
 
@@ -32,7 +33,7 @@ const prompt = ai.definePrompt({
   name: 'generateTruthOrDarePrompt',
   input: {schema: GenerateTruthOrDareInputSchema},
   output: {schema: GenerateTruthOrDareOutputSchema},
-  prompt: `You are a truth and dare question generator. Generate a {{type}} question for {{ageCategory}}.`,
+  prompt: `You are a truth and dare question generator. Generate a {{type}} question for {{ageCategory}} in {{language}}.`,
 });
 
 const generateTruthOrDareFlow = ai.defineFlow(
