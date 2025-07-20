@@ -61,7 +61,7 @@ export function Timer() {
     <Card className="mt-4 border-accent/50 bg-transparent w-full max-w-xs">
       <CardContent className="p-4">
         <div className="flex flex-col items-center gap-4">
-            <h3 className="font-semibold text-accent font-headline">Minuteur pour le défi</h3>
+            <h3 className="font-semibold text-accent font-headline">Minuteur pour l'action</h3>
             <div className="text-5xl font-bold font-mono text-accent tabular-nums">
                 {formatTime(time)}
             </div>

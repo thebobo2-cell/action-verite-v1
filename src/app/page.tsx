@@ -25,8 +25,14 @@ export default function Home() {
     const input: GenerateTruthOrDareInput = { ageCategory, type };
     try {
       const result = await getTruthOrDare(input);
-      setGenerated({ ...result, type });
-      setGameState('playing');
+      if (result) {
+        setGenerated({ ...result, type });
+        setGameState('playing');
+      } else {
+        // Handle case where result is null or undefined, maybe show an error
+        console.error("Failed to get a valid response from the server.");
+        setGameState('setup');
+      }
     } catch (error) {
       console.error("Failed to generate:", error);
       setGameState('setup');
@@ -103,7 +109,7 @@ export default function Home() {
                             className="h-20 text-2xl font-bold font-headline bg-accent hover:bg-accent/90 text-accent-foreground"
                             onClick={() => handleGenerate('Dare')}
                         >
-                            Défi
+                            Action
                         </Button>
                     </div>
                 </CardContent>

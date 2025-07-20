@@ -76,7 +76,7 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
             <CardContent className="flex flex-col items-center justify-center p-6 text-center text-primary-foreground">
                 <Heart className="w-24 h-24 mb-4 animate-pulse" />
                 <h2 className="text-2xl font-bold font-headline">Touchez pour révéler</h2>
-                <p className="mt-2 text-lg">{type === 'Truth' ? 'Une Vérité...' : 'Un Défi...'}</p>
+                <p className="mt-2 text-lg">{type === 'Truth' ? 'Une Vérité...' : 'Une Action...'}</p>
             </CardContent>
           </Card>
         </div>
@@ -86,7 +86,7 @@ export function TruthOrDareCard({ type, question, onNewGame }: TruthOrDareCardPr
           <Card className={cn("w-full h-full flex flex-col", cardColor)}>
             <CardContent className="flex flex-col items-center justify-between p-6 flex-grow">
               <div className="w-full text-center">
-                <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? 'Vérité' : 'Défi'}</h2>
+                <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? 'Vérité' : 'Action'}</h2>
                 <div className="min-h-[100px] flex items-center justify-center">
                   <p className="text-2xl font-medium">
                     {question}
