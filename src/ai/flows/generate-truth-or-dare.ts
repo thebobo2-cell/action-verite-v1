@@ -47,7 +47,7 @@ const carnalPrompt = ai.definePrompt({
     name: 'generateCarnalTruthOrDarePrompt',
     input: {schema: GenerateTruthOrDareInputSchema},
     output: {schema: GenerateTruthOrDareOutputSchema},
-    prompt: `You are an expert in generating sensual and carnal dares for adults. Generate an erotic, sensual, and physical {{type}} (dare) for the '{{ageCategory}}' category in {{language}}. The dare should be focused on physical touch, sensuality, and intimate exploration between partners.`,
+    prompt: `You are an expert in generating sensual and carnal dares for adults. Generate a {{type}} (dare) for the '{{ageCategory}}' category in {{language}}. The dare should be intimate and focused on sensuality, physical connection, and romantic exploration between partners. Avoid dares that are crude, vulgar, or overly explicit, focusing instead on building tension and intimacy.`,
 });
 
 const generateTruthOrDareFlow = ai.defineFlow(
