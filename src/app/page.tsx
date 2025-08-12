@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Logo } from '@/components/logo';
 import { TruthOrDareCard } from '@/components/truth-or-dare-card';
 
-type AgeCategory = 'Couple' | 'Simple' | 'Chaud' | 'Extreme' | 'Adult (+18)' | 'Charnelle +18ans';
+type AgeCategory = 'Couple' | 'Simple' | 'Chaud' | 'Extreme' | 'Adult (+18)';
 type GameState = 'setup' | 'loading' | 'playing';
 type Language = 'fr' | 'en';
 
@@ -27,7 +27,6 @@ const translations = {
         chaud: "Chaud",
         extreme: "Extrême",
         adult: "Adulte (+18)",
-        charnelle: "Charnelle (+18ans)",
         truth: "Vérité",
         dare: "Action",
         generating: "On cherche une bonne question...",
@@ -58,7 +57,6 @@ const translations = {
         chaud: "Hot",
         extreme: "Extreme",
         adult: "Adult (18+)",
-        charnelle: "Carnal (18+)",
         truth: "Truth",
         dare: "Dare",
         generating: "Thinking of a good one...",
@@ -82,7 +80,7 @@ const translations = {
     }
 }
 
-const ageCategories: AgeCategory[] = ['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)', 'Charnelle +18ans'];
+const ageCategories: AgeCategory[] = ['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)'];
 
 export default function Home() {
   const [ageCategory, setAgeCategory] = useState<AgeCategory>('Simple');
@@ -122,7 +120,6 @@ export default function Home() {
           case 'Chaud': return t.chaud;
           case 'Extreme': return t.extreme;
           case 'Adult (+18)': return t.adult;
-          case 'Charnelle +18ans': return t.charnelle;
       }
   }
 
@@ -178,16 +175,14 @@ export default function Home() {
                         </RadioGroup>
                     </div>
 
-                    <div className={ageCategory === 'Charnelle +18ans' ? 'grid grid-cols-1' : 'grid grid-cols-1 md:grid-cols-2 gap-4'}>
-                        {ageCategory !== 'Charnelle +18ans' && (
-                            <Button
-                                size="lg"
-                                className="h-20 text-2xl font-bold font-headline"
-                                onClick={() => handleGenerate('Truth')}
-                            >
-                                {t.truth}
-                            </Button>
-                        )}
+                    <div className={'grid grid-cols-1 md:grid-cols-2 gap-4'}>
+                        <Button
+                            size="lg"
+                            className="h-20 text-2xl font-bold font-headline"
+                            onClick={() => handleGenerate('Truth')}
+                        >
+                            {t.truth}
+                        </Button>
                         <Button
                             size="lg"
                             variant="default"

@@ -4,7 +4,7 @@ import { generateTruthOrDare, GenerateTruthOrDareInput } from '@/ai/flows/genera
 import { z } from 'zod';
 
 const actionInputSchema = z.object({
-  ageCategory: z.enum(['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)', 'Charnelle +18ans']),
+  ageCategory: z.enum(['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)']),
   type: z.enum(['Truth', 'Dare']),
   language: z.enum(['fr', 'en']),
 });

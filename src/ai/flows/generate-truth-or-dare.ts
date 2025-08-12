@@ -13,7 +13,7 @@ import {z} from 'genkit';
 
 const GenerateTruthOrDareInputSchema = z.object({
   ageCategory: z
-    .enum(['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)', 'Charnelle +18ans'])
+    .enum(['Couple', 'Simple', 'Chaud', 'Extreme', 'Adult (+18)'])
     .describe('The age category to generate the truth or dare question for.'),
   type: z.enum(['Truth', 'Dare']).describe('The type of question to generate.'),
   language: z.enum(['fr', 'en']).describe('The language for the generated question.'),
@@ -43,13 +43,6 @@ const adultPrompt = ai.definePrompt({
     prompt: `You are an expert truth and dare question generator for adults. Generate a daring, sexy, and erotic {{type}} question for the '{{ageCategory}}' category in {{language}}. The questions should be spicy, risqué, and push boundaries, suitable for adults seeking an erotic and intimate experience.`,
 });
 
-const carnalPrompt = ai.definePrompt({
-    name: 'generateCarnalTruthOrDarePrompt',
-    input: {schema: GenerateTruthOrDareInputSchema},
-    output: {schema: GenerateTruthOrDareOutputSchema},
-    prompt: `You are an expert in generating sensual and carnal dares for adults. Generate a {{type}} (dare) for the '{{ageCategory}}' category in {{language}}. The dare should be intimate and focused on sensuality, physical connection, and romantic exploration between partners. Avoid dares that are crude, vulgar, or overly explicit, focusing instead on building tension and intimacy.`,
-});
-
 const generateTruthOrDareFlow = ai.defineFlow(
   {
     name: 'generateTruthOrDareFlow',
@@ -60,8 +53,6 @@ const generateTruthOrDareFlow = ai.defineFlow(
     let promptToUse = standardPrompt;
     if (input.ageCategory === 'Adult (+18)') {
         promptToUse = adultPrompt;
-    } else if (input.ageCategory === 'Charnelle +18ans') {
-        promptToUse = carnalPrompt;
     }
     const {output} = await promptToUse(input);
     return output!;
