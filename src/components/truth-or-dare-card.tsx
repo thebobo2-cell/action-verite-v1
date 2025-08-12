@@ -102,52 +102,53 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
   const cardColor = type === 'Truth' ? 'border-primary/50' : 'border-accent/50';
 
   return (
-    <div className="w-full max-w-md mx-auto" style={{ perspective: '1000px' }}>
-      <div
-        className={cn('relative w-full h-[450px] transition-transform duration-700 [transform-style:preserve-3d]', isFlipped ? '[transform:rotateY(180deg)]' : '')}
-        onClick={handleFlip}
-      >
-        {/* Card Front */}
-        <div className="absolute w-full h-full [backface-visibility:hidden] cursor-pointer">
-          <Card className={cn("w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/80 to-accent/80", cardColor)}>
-            <CardContent className="flex flex-col items-center justify-center p-6 text-center text-primary-foreground">
-                <Heart className="w-24 h-24 mb-4 animate-pulse" />
-                <h2 className="text-2xl font-bold font-headline">{t.touchToReveal}</h2>
-                <p className="mt-2 text-lg">{type === 'Truth' ? t.revealTruth : t.revealDare}</p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Card Back */}
-        <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)]">
-          <Card className={cn("w-full h-full flex flex-col", cardColor)}>
-            <CardContent className="flex flex-col items-center justify-between p-6 flex-grow">
-              <div className="w-full text-center">
-                <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? t.truth : t.dare}</h2>
-                <div className="min-h-[100px] flex items-center justify-center">
-                  <p className="text-xl sm:text-2xl font-medium break-words whitespace-pre-wrap">
-                    {question}
-                  </p>
+    <div className="flex flex-col items-center gap-4 w-full max-w-md mx-auto">
+        <div className="w-full" style={{ perspective: '1000px' }}>
+            <div
+                className={cn('relative w-full h-[450px] transition-transform duration-700 [transform-style:preserve-3d]', isFlipped ? '[transform:rotateY(180deg)]' : '')}
+                onClick={handleFlip}
+            >
+                {/* Card Front */}
+                <div className="absolute w-full h-full [backface-visibility:hidden] cursor-pointer">
+                <Card className={cn("w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-primary/80 to-accent/80", cardColor)}>
+                    <CardContent className="flex flex-col items-center justify-center p-6 text-center text-primary-foreground">
+                        <Heart className="w-24 h-24 mb-4 animate-pulse" />
+                        <h2 className="text-2xl font-bold font-headline">{t.touchToReveal}</h2>
+                        <p className="mt-2 text-lg">{type === 'Truth' ? t.revealTruth : t.revealDare}</p>
+                    </CardContent>
+                </Card>
                 </div>
-              </div>
 
-              {type === 'Dare' && <Timer lang={lang} />}
+                {/* Card Back */}
+                <div className="absolute w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                <Card className={cn("w-full h-full flex flex-col", cardColor)}>
+                    <CardContent className="flex flex-col items-center justify-between p-6 flex-grow">
+                    <div className="w-full text-center">
+                        <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? t.truth : t.dare}</h2>
+                        <div className="min-h-[250px] flex items-center justify-center">
+                        <p className="text-xl sm:text-2xl font-medium break-words whitespace-pre-wrap">
+                            {question}
+                        </p>
+                        </div>
+                    </div>
 
-              <div className="w-full flex justify-center items-center gap-2 mt-auto pt-4">
-                <Button variant="outline" size="icon" onClick={handleCopy}>
-                  {isCopied ? <Check className="text-green-500" /> : <Copy />}
-                  <span className="sr-only">{t.copy}</span>
-                </Button>
-                <Button variant="outline" size="icon" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
-                    <Share2 />
-                    <span className="sr-only">{t.share}</span>
-                </Button>
-                <Button onClick={(e) => { e.stopPropagation(); onNewGame(); }} className="flex-grow font-bold">{t.newGame}</Button>
-              </div>
-            </CardContent>
-          </Card>
+                    <div className="w-full flex justify-center items-center gap-2 mt-auto pt-4">
+                        <Button variant="outline" size="icon" onClick={handleCopy}>
+                        {isCopied ? <Check className="text-green-500" /> : <Copy />}
+                        <span className="sr-only">{t.copy}</span>
+                        </Button>
+                        <Button variant="outline" size="icon" onClick={(e) => { e.stopPropagation(); handleShare(); }}>
+                            <Share2 />
+                            <span className="sr-only">{t.share}</span>
+                        </Button>
+                        <Button onClick={(e) => { e.stopPropagation(); onNewGame(); }} className="flex-grow font-bold">{t.newGame}</Button>
+                    </div>
+                    </CardContent>
+                </Card>
+                </div>
+            </div>
         </div>
-      </div>
+        {isFlipped && type === 'Dare' && <Timer lang={lang} />}
     </div>
   );
 }

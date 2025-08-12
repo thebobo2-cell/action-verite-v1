@@ -80,7 +80,7 @@ export function Timer({ lang }: TimerProps) {
   };
 
   return (
-    <Card className="mt-4 border-accent/50 bg-transparent w-full max-w-xs">
+    <Card className="w-full max-w-xs border-accent/50 bg-card/80 backdrop-blur-sm">
       <CardContent className="p-4">
         <div className="flex flex-col items-center gap-4">
             <h3 className="font-semibold text-accent font-headline">{t.timerTitle}</h3>
