@@ -125,7 +125,7 @@ export function TruthOrDareCard({ type, question, onNewGame, lang }: TruthOrDare
               <div className="w-full text-center">
                 <h2 className={`text-2xl font-bold font-headline mb-4 ${type === 'Truth' ? 'text-primary' : 'text-accent'}`}>{type === 'Truth' ? t.truth : t.dare}</h2>
                 <div className="min-h-[100px] flex items-center justify-center">
-                  <p className="text-2xl font-medium">
+                  <p className="text-xl sm:text-2xl font-medium break-words whitespace-pre-wrap">
                     {question}
                   </p>
                 </div>
